@@ -1,0 +1,26 @@
+.pokemon-details {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    max-width: 500px;
+    margin: 0 auto 1.5rem;
+    padding: 1rem 1.5rem;
+    border: 2px solid #087c78;
+    border-radius: 12px;
+    background: #eaf8f5;
+}
+
+.pokemon-details img {
+    width: 150px;
+    height: 150px;
+}
+
+.pokemon-details h3 {
+    margin: 0;
+    text-transform: capitalize;
+}
+
+.pokemon-details p {
+    margin: 0;
+    color: #555;
+}

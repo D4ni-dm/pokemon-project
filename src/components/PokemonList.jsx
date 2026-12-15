@@ -8,7 +8,7 @@ async function fetchPokemon(index) {
     return data
 }
 
-function PokemonList() {
+function PokemonList({ selectPokemon }) {
     const [pokemons, setPokemons] = useState([])
 
     async function getPokemons(quantity) {
@@ -25,7 +25,7 @@ function PokemonList() {
         getPokemons(10)
     }, [])
 
-    const pokemonCards = pokemons.map((pokemon) => <PokemonCard key={pokemon.id} pokemon={pokemon} />)
+    const pokemonCards = pokemons.map((pokemon) => <PokemonCard key={pokemon.id} pokemon={pokemon} selectPokemon={selectPokemon} />)
 
     return (
         <ul className="pokemon-list">
