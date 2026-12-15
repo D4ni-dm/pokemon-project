@@ -1,21 +1,8 @@
-import { useState, useEffect } from "react"
+import './PokemonCard.css'
 
-function PokemonCard() {
-    const [pokemon, setPokemon] = useState({})
-
-    useEffect(() => {
-        fetch('https://pokeapi.co/api/v2/pokemon/1').then((res) => res.json()).then((data) => {
-            setPokemon(data)
-            console.log(data)
-        })
-    }, [])
-
-    if (!pokemon.id) {
-        return(<li>Cargando...</li>)
-    }
-
+function PokemonCard({ pokemon }) {
     return (
-        <li>
+        <li className='pokemon-card'>
             <h2>{pokemon.name}</h2>
             <img src={pokemon.sprites.front_default} alt={pokemon.name}></img>
             <p>HP: {pokemon.stats[0].base_stat}</p>
