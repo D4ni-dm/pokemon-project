@@ -12,6 +12,13 @@
     padding: 0.4rem 0.6rem;
     border: 1px solid #ccc;
     border-radius: 8px;
+    font: inherit;
+}
+
+.get-form button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 8px;
     background: #087c78;
     color: #fff;
     font: inherit;
@@ -27,4 +34,11 @@
 .get-form input:focus-visible {
     outline: 3px solid #f9d65c;
     outline-offset: 2px;
+}
+
+.get-form-error {
+    width: 100%;
+    margin: 0;
+    text-align: center;
+    color: #b3261e;
 }
