@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import PokemonCard from "./PokemonCard"
 import './PokemonList.css'
+import GetForm from "./GetForm"
 
 async function fetchPokemon(index) {
     const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${index}`)
@@ -11,9 +12,9 @@ async function fetchPokemon(index) {
 function PokemonList({ selectPokemon }) {
     const [pokemons, setPokemons] = useState([])
 
-    async function getPokemons(quantity) {
+    async function getPokemons(from, to) {
         const pokemonList = []
-        for (let i = 1; i <= quantity; i++) {
+        for (let i = from; i <= to; i++) {
             const pokemon = await fetchPokemon(i)
             pokemonList.push(pokemon)
         }
@@ -22,15 +23,18 @@ function PokemonList({ selectPokemon }) {
 
     useEffect(() => {
         // eslint-disable-next-line react-hooks/set-state-in-effect -- el setState ocurre de forma asíncrona, tras los await de la API
-        getPokemons(10)
+        getPokemons(1, 10)
     }, [])
 
     const pokemonCards = pokemons.map((pokemon) => <PokemonCard key={pokemon.id} pokemon={pokemon} selectPokemon={selectPokemon} />)
 
     return (
-        <ul className="pokemon-list">
-            {pokemonCards}
-        </ul>
+        <>
+            <GetForm getPokemons={getPokemons} />
+            <ul className="pokemon-list">
+                {pokemonCards}
+            </ul>
+        </>
     )
 }
 
