@@ -1,0 +1,36 @@
+name: Deploy a GitHub Pages
+
+on:
+  push:
+    branches: [master]      # se ejecuta en cada push a master (tu rama, no "main")
+  workflow_dispatch:        # además permite lanzarlo a mano desde la pestaña Actions
+
+permissions:                # lo mínimo que necesita para publicar en Pages
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:                # si haces dos push seguidos, no publica dos veces a la vez
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest  # el "ordenador" de GitHub
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4          # descarga tu código
+      - uses: actions/setup-node@v4        # instala Node
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci                        # como npm install, pero exacto según package-lock.json
+      - run: npm run build                 # genera dist/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist                     # sube solo la carpeta compilada
+      - id: deployment
+        uses: actions/deploy-pages@v4      # la publica
