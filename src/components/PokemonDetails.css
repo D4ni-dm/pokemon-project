@@ -15,6 +15,7 @@
 .pokemon-details img {
     width: 150px;
     height: 150px;
+    image-rendering: pixelated;
 }
 
 .pokemon-details h3 {
@@ -27,7 +28,7 @@
     color: var(--muted);
 }
 
-.pokemon-number {
+.pokemon-details-number {
     color: var(--muted);
     font-size: 0.9rem;
     flex-basis: 100%;

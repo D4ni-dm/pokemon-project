@@ -43,7 +43,7 @@
     box-shadow: 0 8px 20px rgba(16, 45, 88, 0.15);
 }
 
-.pokemon-number {
+.pokemon-card-number {
     color: var(--muted);
     font-size: 0.8rem;
 }
