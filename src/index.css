@@ -11,13 +11,15 @@
     --border: #dce5ef;
     --teal-soft: #eaf8f5;
     --error: #b3261e;
+    --card: #fff;
 }
 
 body {
     margin: 0;
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
     background: var(--bg);
-    color: var(--text)
+    color: var(--text);
+    line-height: 1.5;
 }
 
 * { box-sizing: border-box;}

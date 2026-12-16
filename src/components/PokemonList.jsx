@@ -11,18 +11,23 @@ async function fetchPokemon(index) {
 
 function PokemonList({ selectPokemon }) {
     const [pokemons, setPokemons] = useState([])
+    const [loading, setLoading] = useState(true)
 
     async function getPokemons(from, to) {
+        setLoading(true)
         const pokemonList = []
         for (let i = from; i <= to; i++) {
             const pokemon = await fetchPokemon(i)
             pokemonList.push(pokemon)
         }
         setPokemons(pokemonList)
+        setLoading(false)
     }
 
     useEffect(() => {
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- el setState ocurre de forma asíncrona, tras los await de la API
+        // Carga inicial. setLoading(true) no re-renderiza (loading ya empieza en true);
+        // el resto de setState ocurre tras los await de la API.
+        // eslint-disable-next-line react-hooks/set-state-in-effect        
         getPokemons(1, 10)
     }, [])
 
@@ -31,9 +36,13 @@ function PokemonList({ selectPokemon }) {
     return (
         <>
             <GetForm getPokemons={getPokemons} />
-            <ul className="pokemon-list">
-                {pokemonCards}
-            </ul>
+            {
+                loading ? 
+                <p role="status" className="loading">Cargando pokémon...</p> : 
+                <ul className="pokemon-list">
+                    {pokemonCards}
+                </ul>
+            }
         </>
     )
 }

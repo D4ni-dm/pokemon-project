@@ -20,7 +20,7 @@
     border: none;
     border-radius: var(--radius-small);
     background: var(--teal);
-    color: #fff;
+    color: var(--card);
     font: inherit;
     font-weight: 600;
     cursor: pointer;
