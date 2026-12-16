@@ -1,13 +1,15 @@
 .pokemon-details {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: 0.25rem 1.5rem;
     max-width: 500px;
     margin: 0 auto 1.5rem;
     padding: 1rem 1.5rem;
     border: 2px solid var(--teal);
     border-radius: var(--radius);
     background: var(--teal-soft);
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
 .pokemon-details img {
@@ -23,4 +25,11 @@
 .pokemon-details p {
     margin: 0;
     color: var(--muted);
+}
+
+.pokemon-number {
+    color: var(--muted);
+    font-size: 0.9rem;
+    flex-basis: 100%;
+    text-align: center;
 }
