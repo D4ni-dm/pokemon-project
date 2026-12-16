@@ -8,14 +8,18 @@ function App() {
 
   return (
     <>
-      <h1>Lista de Pokémon</h1>
-      {selectedPokemon && (
-        <section>
-          <h2>Pokémon seleccionado</h2>
-          <PokemonDetails pokemon={selectedPokemon} />
-        </section>
-      )}
-      <PokemonList selectPokemon={setSelectedPokemon} />
+      <header>
+        <h1>Lista de Pokémon</h1>
+      </header>
+      <main>
+        {selectedPokemon && (
+          <section>
+            <h2>Pokémon seleccionado</h2>
+            <PokemonDetails pokemon={selectedPokemon} />
+          </section>
+        )}
+        <PokemonList selectPokemon={setSelectedPokemon} />
+      </main>
     </>
   )
 }

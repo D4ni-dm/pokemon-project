@@ -1,6 +1,6 @@
 .pokemon-card {
-    border: 1px solid #ddd;
-    border-radius: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     padding: 1rem;
     text-align: center;
     background: #fff;
@@ -25,11 +25,11 @@
 
 .pokemon-card span {
     margin: 0;
-    color: #555;
+    color: var(--muted);
     display: block;
 }
 
 .pokemon-card:focus-visible {
-    outline: #087c78 3px solid;
+    outline: var(--teal) 3px solid;
     outline-offset: 3px;
 }

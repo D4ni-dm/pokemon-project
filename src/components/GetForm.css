@@ -10,16 +10,16 @@
 .get-form input {
     width: 5rem;
     padding: 0.4rem 0.6rem;
-    border: 1px solid #ccc;
-    border-radius: 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
     font: inherit;
 }
 
 .get-form button {
     padding: 0.5rem 1rem;
     border: none;
-    border-radius: 8px;
-    background: #087c78;
+    border-radius: var(--radius-small);
+    background: var(--teal);
     color: #fff;
     font: inherit;
     font-weight: 600;
@@ -27,12 +27,12 @@
 }
 
 .get-form button:hover {
-    background: #065f5c;
+    background: var(--teal-dark);
 }
 
 .get-form button:focus-visible,
 .get-form input:focus-visible {
-    outline: 3px solid #f9d65c;
+    outline: 3px solid var(--yellow);
     outline-offset: 2px;
 }
 
@@ -40,5 +40,5 @@
     width: 100%;
     margin: 0;
     text-align: center;
-    color: #b3261e;
+    color: var(--error);
 }
